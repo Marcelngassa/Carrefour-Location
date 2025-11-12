@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter un véhicule</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+  <h1>Ajouter / Modifier un véhicule</h1>
+  <form th:action="@{/vehicles/save}" th:object="${vehicle}" method="post">
+    <div class="mb-3">
+      <label class="form-label">Nom</label>
+      <input class="form-control" th:field="*{name}" />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input class="form-control" th:field="*{description}" />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Prix par jour</label>
+      <input class="form-control" th:field="*{pricePerDay}" />
+    </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" th:field="*{available}" />
+      <label class="form-check-label">Disponible</label>
+    </div>
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+    <a class="btn btn-link" href="/vehicles">Annuler</a>
+  </form>
+</body>
+</html>

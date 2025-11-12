@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Véhicules</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+  <h1>Liste des véhicules</h1>
+  <p><a class="btn btn-success" href="/vehicles/new">Ajouter un véhicule</a>
+     <a class="btn btn-link" href="/">Accueil</a></p>
+  <table class="table table-striped">
+    <thead><tr><th>Nom</th><th>Description</th><th>Prix/jour</th><th>Disponible</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr th:each="v : ${vehicles}">
+        <td th:text="${v.name}">Nom</td>
+        <td th:text="${v.description}">Desc</td>
+        <td th:text="${v.pricePerDay}">0.0</td>
+        <td th:text="${v.available}">true</td>
+        <td><a th:href="@{'/vehicles/delete/' + ${v.id}}" class="btn btn-danger btn-sm">Supprimer</a></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

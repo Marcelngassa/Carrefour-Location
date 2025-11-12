@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservations</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+  <h1>Réservations</h1>
+  <p><a class="btn btn-success" href="/reservations/new">Nouvelle réservation</a>
+     <a class="btn btn-link" href="/">Accueil</a></p>
+  <table class="table table-striped">
+    <thead><tr><th>Client</th><th>Véhicule</th><th>Début</th><th>Fin</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${reservations}">
+        <td th:text="${r.customerName}">Nom</td>
+        <td th:text="${r.vehicle.name}">Veh</td>
+        <td th:text="${r.startDate}">2025-01-01</td>
+        <td th:text="${r.endDate}">2025-01-02</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
